@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ restaurante.nombre }} - Sabores de Nuestra Tierra</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header class="site-header">
+        <div class="container header-inner">
+            <img src="{{ url_for('static', filename='images/examen imagenes/logoex.png') }}" alt="Logo" class="logo">
+            <nav class="nav">
+                <ul>
+                    <li><a href="#">Inicio</a></li>
+                    <li><a href="#menu">Menú</a></li>
+                    <li><a href="#contacto">Contacto</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section class="hero" style="background-image: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('{{ url_for('static', filename='images/examen imagenes/silpancho.jpg') }}');">
+            <div class="hero-content">
+                <h1>{{ restaurante.nombre }}</h1>
+                <p class="eslogan">{{ restaurante.eslogan }}</p>
+                <div class="divider"></div>
+                <p class="descripcion">{{ restaurante.descripcion }}</p>
+            </div>
+        </section>
+
+        <section id="menu" class="section-menu">
+            <div class="container">
+                <h2 class="title-wood">Almuerzo del Día: 23 de Marzo</h2>
+                <div class="menu-grid">
+                    {% for plato in menu %}
+                    <article class="plato-card">
+                        <div class="plato-img-wrapper">
+                            {# Lógica para obtener el nombre de archivo exacto desde la base de datos #}
+                            {% set nombre_archivo = plato.imagen.split('/')[-1] %}
+                            <img src="{{ url_for('static', filename='images/examen imagenes/' ~ nombre_archivo) }}" alt="{{ plato.nombre_plato }}">
+                            <span class="badge">{{ plato.categoria }}</span>
+                        </div>
+                        <div class="plato-info">
+                            <h3>{{ plato.nombre_plato }}</h3>
+                            <p>{{ plato.descripcion }}</p>
+                            <div class="plato-footer">
+                                <span class="precio">{{ plato.precio }} BS</span>
+                                <span class="status {% if plato.disponible == 'Sí' %}disp{% else %}no-disp{% endif %}">
+                                    ● {{ plato.disponible }} disponible
+                                </span>
+                            </div>
+                        </div>
+                    </article>
+                    {% endfor %}
+                </div>
+            </div>
+        </section>
+
+        <section id="contacto" class="section-contacto">
+            <div class="container">
+                <div class="form-card">
+                    <h2 class="title-wood">Reserva o Consulta</h2>
+                    <form class="rustico-form">
+                        <div class="form-group">
+                            <label>Nombre</label>
+                            <input type="text" placeholder="Tu nombre">
+                        </div>
+                        <div class="form-group">
+                            <label>Correo</label>
+                            <input type="email" placeholder="email@ejemplo.com">
+                        </div>
+                        <div class="form-group">
+                            <label>Mensaje</label>
+                            <textarea rows="4" placeholder="Escribe tu mensaje aquí..."></textarea>
+                        </div>
+                        <button type="button" class="btn-enviar">Enviar Mensaje</button>
+                    </form>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <p><strong>{{ restaurante.nombre }}</strong></p>
+            <p>Tradición boliviana en Cochabamba</p>
+            <p>© 2026 - Todos los derechos reservados</p>
+        </div>
+    </footer>
+</body>
+</html>

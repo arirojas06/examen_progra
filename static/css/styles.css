@@ -1,0 +1,76 @@
+:root {
+    --wood-dark: #3e2723;
+    --wood-medium: #5d4037;
+    --accent: #8d0606;
+    --cream: #fdf5e6;
+    --text: #2b1d1d;
+}
+
+body {
+    margin: 0;
+    font-family: 'Poppins', sans-serif;
+    background-color: var(--cream);
+    color: var(--text);
+    line-height: 1.6;
+}
+
+.container { width: 90%; max-width: 1200px; margin: auto; }
+
+/* HEADER */
+.site-header {
+    background: var(--wood-dark);
+    padding: 15px 0;
+    border-bottom: 5px solid var(--accent);
+    position: sticky; top: 0; z-index: 1000;
+}
+.header-inner { display: flex; justify-content: space-between; align-items: center; }
+.logo { height: 80px; }
+.nav ul { list-style: none; display: flex; gap: 25px; }
+.nav a { color: var(--cream); text-decoration: none; font-weight: 600; text-transform: uppercase; font-size: 0.8rem; }
+
+/* HERO */
+.hero {
+    height: 70vh;
+    background-size: cover;
+    background-position: center;
+    display: flex; align-items: center; justify-content: center;
+    text-align: center; color: white;
+}
+.hero-content h1 { font-family: 'Playfair Display', serif; font-size: 4.5rem; margin: 0; }
+.divider { width: 80px; height: 3px; background: var(--accent); margin: 20px auto; }
+.hero-content .eslogan { font-size: 1.4rem; font-style: italic; }
+
+/* MENÚ */
+.section-menu { padding: 80px 0; }
+.title-wood { text-align: center; font-family: 'Playfair Display', serif; color: var(--wood-dark); font-size: 2.8rem; margin-bottom: 40px; }
+.menu-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; }
+
+.plato-card {
+    background: white;
+    border-radius: 4px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    overflow: hidden;
+    transition: 0.3s;
+    border: 1px solid #e0d6c5;
+}
+.plato-card:hover { transform: translateY(-10px); }
+.plato-img-wrapper { position: relative; height: 250px; }
+.plato-img-wrapper img { width: 100%; height: 100%; object-fit: cover; }
+.badge { position: absolute; top: 15px; left: 15px; background: var(--accent); color: white; padding: 4px 12px; font-size: 0.7rem; border-radius: 2px; }
+
+.plato-info { padding: 20px; }
+.plato-info h3 { margin: 0 0 10px; color: var(--wood-dark); font-family: 'Playfair Display', serif; font-size: 1.5rem; }
+.precio { font-weight: 700; color: var(--wood-dark); font-size: 1.3rem; }
+.disp { color: #2e7d32; font-weight: bold; font-size: 0.8rem; }
+
+/* FORMULARIO */
+.section-contacto { padding: 60px 0; background: #efebe9; }
+.form-card { max-width: 600px; margin: auto; background: white; padding: 40px; border-radius: 8px; box-shadow: 0 4px 15px rgba(0,0,0,0.1); border-top: 6px solid var(--wood-dark); }
+.form-group { margin-bottom: 15px; }
+.form-group label { display: block; font-weight: 600; margin-bottom: 5px; }
+.form-group input, .form-group textarea { width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 4px; box-sizing: border-box; }
+.btn-enviar { background: var(--wood-dark); color: white; border: none; padding: 12px; width: 100%; border-radius: 4px; font-weight: 600; cursor: pointer; transition: 0.3s; }
+.btn-enviar:hover { background: var(--accent); }
+
+/* FOOTER */
+.site-footer { background: var(--wood-dark); color: #d7ccc8; text-align: center; padding: 50px 0; border-top: 10px solid #2b1d1d; }
